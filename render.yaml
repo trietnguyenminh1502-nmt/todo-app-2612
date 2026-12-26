@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: todo-app-backend
+    runtime: node
+    rootDir: BE
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.x"
+      - key: NODE_ENV
+        value: production
+      # MongoDB Atlas URI; enter the real value in Render, never in this file.
+      - key: MONGODB_URI
+        sync: false
+      # Exact Vercel origin, e.g. https://your-app.vercel.app (no trailing slash).
+      - key: CLIENT_URL
+        sync: false
